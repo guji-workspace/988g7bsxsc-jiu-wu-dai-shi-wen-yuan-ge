@@ -5,7 +5,7 @@ title: 欽定四庫全書·文淵閣本 舊五代史
 ws_repo: guji-workspace/988g7bsxsc-jiu-wu-dai-shi-wen-yuan-ge
 project: （待填）
 goal: v0.1
-vols: {total: null, registered: "", pages: null}
+vols: {total: 30, registered: "", pilot: "01,02,20,30", pages: 2385}   # 页数为半叶页（体检单口径）；先行册只试跑未登记 R2
 source:
   root: commons            # commons | ia | 其他；云会话连 Commons 429 时见 guji-agent 的 1-新书启动/常见坑
   files: []
