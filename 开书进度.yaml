@@ -16,10 +16,10 @@ pins: {cv: "0.10.31", groups: "wenyuange@7", corpus: "b37+书库v1（corpus: 1�
 glyph_borrow: [glyphlib-wyg-v1]
 approvals: {开书: "Sheldon 2026-12-04：全部开书，只做到体检；2026-12-07：后二十史尽量推进开书（前四史不碰）", 推中心库_R2_COS: "Sheldon 2026-12-07 同意（各组推中心库、登记 R2、传 COS 全都同意）", 书仓PR: "Sheldon 2026-12-07：guji-workspace 下 PR 直接合并", 正式跑与标main: "未授权"}
 dashboard:
-  stage: 1f 借库首跑（本机沙箱）
-  done: "01：整册 14295/14595（97.94%）、正文页 14295/14595（97.94%）、待审 300；02：整册 25535/25792（99.00%）、正文页 25529/25746（99.16%）、待审 257；20：整册 29471/29792（98.92%）、正文页 29466/29738（99.09%）、待审 321"
-  next: "补跑先行册 30；册 01 卷首目录页声明 page_kinds.roster 后重跑；切分核查的版式不符列看图"
-  block: "COS 书影：云会话环境没有 COS 令牌（COS_SECRET_ID 等），传不了；正式整册跑（GUJI_ALLOW_NO_EVENTS=1）、产物包上传、标 main、快审：仍要用户点头"
+  stage: 1f 借库首跑（本机沙箱）先行册 4 册跑完；全书 R2、中心库、国内书影已齐
+  done: "01：整册 14295/14595（97.94%）、正文页 14295/14595（97.94%）、待审 300；02：整册 25535/25792（99.00%）、正文页 25529/25746（99.16%）、待审 257；20：整册 29471/29792（98.92%）、正文页 29466/29738（99.09%）、待审 321；30：整册 25508/25766（99.00%）、正文页 25508/25766（99.00%）、待审 258"
+  next: "册 01 卷首目录页声明 page_kinds.roster 后重跑（册 01 正文页 97.94% 拖后腿的多在目录）；切分核查的版式不符列看图；之后等用户点头做正式整册跑与快审"
+  block: "正式整册跑（GUJI_ALLOW_NO_EVENTS=1）、产物包上传、标 main、快审：仍要用户点头"
 steps:
   1a:
     book_index: {status: done, note: "Book/Work ID 已有（文渊阁元数据/书目总表）"}
@@ -33,7 +33,7 @@ steps:
     commons_sha1: {status: done, on: 2026-12-07}
     vol_split: {status: done, note: "先行册 01,02,20,30 12-04 拆；12-07 全书用同一脚本重拆，先行册逐页一致，窄条按本册中位框补（tools/fix_narrow.py、fix_width.py）后扫 h<2000／w<1500 为 0（旧唐册 72 半分辨率页除外）"}
     source_register: {status: done, note: "先行册 12-04 登记 r001；其余册 12-07 账号B 用同一拆页脚本（窄条按中位框补）登记 r001，全书各册都有页面范围旁车 r001.page.v1"}
-    cos_tier: {status: blocked, note: "12-07 用户已同意上传，但云会话没有 COS 令牌；页面范围旁车已备好，有令牌的机器跑 guji source cos-tier <书id> <册> --upload"}
+    cos_tier: {status: done, on: 2026-12-07, note: "全书 30 册 1600 宽 1-bit WebP 已传并记账，抽 01/15/30 cos-check IoU 过"}
   1d:
     reference: {status: done}
     corpus_pins: {status: done, note: "12-07 全书重出页钉位：4740 页钉 4710 页；先行册 666 页钉 662 页"}
@@ -43,6 +43,6 @@ steps:
     row_layout: {status: pending}
     checkup: {status: done, file: 经验/实验记录/2026-12-04-开书体检单.md, target_pending_rate: "0.3%（Sheldon 12-04 定）"}
   1f:
-    borrow_run: {status: partial, on: 2026-12-07, note: "本机沙箱整册跑（cv 0.10.31、借 glyphlib-wyg-v1、不存包不回库）。01：整册 14295/14595（97.94%）、正文页 14295/14595（97.94%）、待审 300；02：整册 25535/25792（99.00%）、正文页 25529/25746（99.16%）、待审 257；20：整册 29471/29792（98.92%）、正文页 29466/29738（99.09%）、待审 321。详见体检单「借库首跑」一节"}
+    borrow_run: {status: done, on: 2026-12-07, note: "本机沙箱整册跑（cv 0.10.31、借 glyphlib-wyg-v1、不存包不回库）。01：整册 14295/14595（97.94%）、正文页 14295/14595（97.94%）、待审 300；02：整册 25535/25792（99.00%）、正文页 25529/25746（99.16%）、待审 257；20：整册 29471/29792（98.92%）、正文页 29466/29738（99.09%）、待审 321；30：整册 25508/25766（99.00%）、正文页 25508/25766（99.00%）、待审 258。详见体检单「借库首跑」一节"}
     glyph_review: {status: pending}
     book_text_entry: {status: pending, note: "首次出包前建 book-text 条目骨架，再 u_migrate、uid init；首发前 GUJI_AUTO_ONLINE_LISTS=0"}
