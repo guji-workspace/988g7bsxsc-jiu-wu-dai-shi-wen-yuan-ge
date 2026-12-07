@@ -17,8 +17,8 @@ glyph_borrow: [glyphlib-wyg-v1]
 approvals: {开书: "Sheldon 2026-12-04：全部开书，只做到体检；2026-12-07：后二十史尽量推进开书（前四史不碰）", 推中心库: "未授权（12-04 建仓时已推过 books/config/corpus，之后没再推）", cos_上传: "未授权，没做", 正式跑与标main: "未授权"}
 dashboard:
   stage: 1f 借库首跑（本机沙箱）
-  done: "02：整册 25535/25792（99.00%）、正文页 25529/25746（99.16%）、待审 257"
-  next: "补跑先行册 01,20,30；册 01 卷首目录页声明 page_kinds.roster 后重跑；切分核查的版式不符列看图"
+  done: "02：整册 25535/25792（99.00%）、正文页 25529/25746（99.16%）、待审 257；20：整册 29471/29792（98.92%）、正文页 29466/29738（99.09%）、待审 321"
+  next: "补跑先行册 01,30；册 01 卷首目录页声明 page_kinds.roster 后重跑；切分核查的版式不符列看图"
   block: "推中心库（改 workspace.yaml 借库、册 yaml）、正式整册跑（GUJI_ALLOW_NO_EVENTS=1）、产物包上传、COS 书影上传、快审：都要用户点头"
 steps:
   1a:
@@ -43,6 +43,6 @@ steps:
     row_layout: {status: pending}
     checkup: {status: done, file: 经验/实验记录/2026-12-04-开书体检单.md, target_pending_rate: "0.3%（Sheldon 12-04 定）"}
   1f:
-    borrow_run: {status: partial, on: 2026-12-07, note: "本机沙箱整册跑（cv 0.10.31、借 glyphlib-wyg-v1、不存包不回库）。02：整册 25535/25792（99.00%）、正文页 25529/25746（99.16%）、待审 257。详见体检单「借库首跑」一节"}
+    borrow_run: {status: partial, on: 2026-12-07, note: "本机沙箱整册跑（cv 0.10.31、借 glyphlib-wyg-v1、不存包不回库）。02：整册 25535/25792（99.00%）、正文页 25529/25746（99.16%）、待审 257；20：整册 29471/29792（98.92%）、正文页 29466/29738（99.09%）、待审 321。详见体检单「借库首跑」一节"}
     glyph_review: {status: pending}
     book_text_entry: {status: pending, note: "首次出包前建 book-text 条目骨架，再 u_migrate、uid init；首发前 GUJI_AUTO_ONLINE_LISTS=0"}
