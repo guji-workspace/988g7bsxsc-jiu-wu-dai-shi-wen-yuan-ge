@@ -1,0 +1,11 @@
+# 《舊五代史》文淵閣本第 30 册：Commons 文淵閣四庫全書 0278冊.djvu 第 560–598 页，一页拆四个半叶。
+id: "30"
+title: 舊五代史 第30册
+raw_dir: data_full/30
+raw_pattern: "{page}.png"
+cv_version: "0.10.38"
+corpus: 2          # 新书总号 1 = 底库 b37 + 书库 v1
+dev_set: []   # 登记后按页数填等距页，试跑叠图后再换成各页型典型页
+notes: "先行册候选（2026-12-04 WYG 开书；体检用）。"
+page_kinds:   # GM1-B 12-17 补声明（看图核：cover＝空白/卷题/书衣/校官职名页；roster＝目录名单页）
+  cover: [1, 29, 89, 137]

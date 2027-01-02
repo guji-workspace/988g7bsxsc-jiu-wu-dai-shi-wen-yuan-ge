@@ -1,0 +1,20 @@
+{
+ "corpus_version": 1,
+ "created": "2026-12-04",
+ "built_with": {
+  "cv_version": "0.10.31",
+  "cv_commit": ""
+ },
+ "note": "",
+ "base": 37,
+ "items": [
+  {
+   "group": "reference",
+   "root": "ws",
+   "path": "corpus/jwu_wyg_daizhige.txt",
+   "size": 2404351,
+   "sha256": "c9fe1ede5c13e0a5930dafbd07cae3fa6429612a256d340faf396800c42f7247",
+   "store": "r2"
+  }
+ ]
+}
